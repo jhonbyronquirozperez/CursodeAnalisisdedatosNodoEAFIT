@@ -1,0 +1,63 @@
+---
+// Índice de una lección: un enlace a cada sección (los títulos ##).
+// Se activa escribiendo `indice: true` en el encabezado del archivo de la lección.
+// Los títulos salen solos del contenido, así que el índice siempre está al día.
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  secciones: MarkdownHeading[];
+}
+const { secciones } = Astro.props;
+---
+
+<nav class="indice" aria-labelledby="indice-titulo">
+  <p class="indice-titulo" id="indice-titulo">En esta lección</p>
+  <ul>
+    {
+      secciones.map((s) => (
+        <li>
+          <a href={`#${s.slug}`}>{s.text}</a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .indice {
+    max-width: 38rem;
+    margin: 0 0 2.5rem;
+    padding: 1.1rem 1.25rem 1.2rem;
+    border: 1px solid var(--borde);
+    border-left: 3px solid var(--mod, var(--cian));
+    background: var(--fondo-elevado);
+  }
+  .indice-titulo {
+    margin: 0 0 0.75rem;
+    font-family: var(--fuente-codigo);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mod, var(--cian));
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    columns: 2 16rem;
+    column-gap: 2rem;
+  }
+  li {
+    break-inside: avoid;
+    padding: 0.2rem 0;
+  }
+  a {
+    color: var(--texto);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--mod, var(--cian));
+    text-decoration: underline;
+  }
+</style>

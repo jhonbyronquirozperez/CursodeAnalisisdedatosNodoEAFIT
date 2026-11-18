@@ -22,6 +22,9 @@ const modulos = defineCollection({
     duracion: texto,
     objetivos: lista(z.string()),
     recursos: lista(enlace),
+    // false: las lecciones del módulo no muestran el apartado "Actividades de la
+    // lección" (salvo las que sí tengan alguna actividad)
+    actividades: z.boolean().default(true),
   }),
 });
 
@@ -34,6 +37,8 @@ const lecciones = defineCollection({
     modulo: reference('modulos'),
     orden: z.number().int().positive(),
     estado: z.enum(['por-preparar', 'lista']).default('por-preparar'),
+    // true: muestra al inicio un índice con enlaces a cada sección (##)
+    indice: z.boolean().default(false),
   }),
 });
 

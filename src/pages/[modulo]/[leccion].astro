@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Placeholder from '../../components/Placeholder.astro';
 import EstadoTag from '../../components/EstadoTag.astro';
 import Actividad from '../../components/Actividad.astro';
+import IndiceLeccion from '../../components/IndiceLeccion.astro';
 import NavPrevSig from '../../components/NavPrevSig.astro';
 import {
   obtenerCurso,
@@ -30,9 +31,13 @@ export async function getStaticPaths() {
 
 const { modulo, leccion, anterior, siguiente } = Astro.props;
 const { titulo, estado } = leccion.data;
-const { Content } = await render(leccion);
+const { Content, headings } = await render(leccion);
 const vacio = estaVacio(leccion.body);
+// Índice opcional (indice: true en el encabezado de la lección): las secciones ##
+const secciones = leccion.data.indice && !vacio ? headings.filter((h) => h.depth === 2) : [];
 const actividades = await actividadesDe(leccion);
+// Un módulo con `actividades: false` no muestra el apartado vacío en sus lecciones
+const mostrarActividades = actividades.length > 0 || modulo.data.actividades;
 ---
 
 <BaseLayout titulo={titulo} moduloActual={modulo.id} leccionActual={leccion.id}>
@@ -51,20 +56,24 @@ const actividades = await actividadesDe(leccion);
       <EstadoTag estado={estado} />
     </header>
 
+    {secciones.length > 0 && <IndiceLeccion secciones={secciones} />}
+
     <article class="prosa">
       {vacio ? <Placeholder texto="Contenido por agregar" /> : <Content />}
     </article>
 
-    <section aria-labelledby="actividades">
-      <h2 id="actividades">Actividades de la lección</h2>
-      {
-        actividades.length === 0 ? (
-          <Placeholder texto="Actividades por agregar" />
-        ) : (
-          actividades.map((a) => <Actividad actividad={a} />)
-        )
-      }
-    </section>
+    {
+      mostrarActividades && (
+        <section aria-labelledby="actividades">
+          <h2 id="actividades">Actividades de la lección</h2>
+          {actividades.length === 0 ? (
+            <Placeholder texto="Actividades por agregar" />
+          ) : (
+            actividades.map((a) => <Actividad actividad={a} />)
+          )}
+        </section>
+      )
+    }
 
     <NavPrevSig
       nombre="Navegación entre lecciones"

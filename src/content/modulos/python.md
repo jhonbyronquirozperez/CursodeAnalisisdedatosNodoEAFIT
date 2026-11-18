@@ -8,6 +8,8 @@ objetivos: []
 recursos: []
 #  - texto: "Nombre del recurso"
 #    url: "https://..."
+# Las lecciones de este módulo no tienen el apartado "Actividades de la lección"
+actividades: false
 ---
 
 <!--

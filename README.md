@@ -141,6 +141,7 @@ Aquí va la **práctica** del módulo. Se muestra en la sección "Práctica".
 - Todo lo que escribas **debajo** del segundo `---` es la sección **Práctica**.
 - Los textos entre `<!--` y `-->` son comentarios: no se ven en el sitio. Puedes borrarlos.
 - Si `objetivos` o `recursos` están vacíos (`[]`), el sitio muestra un recuadro punteado que dice qué falta.
+- Opcional: con `actividades: false`, las lecciones del módulo no muestran el apartado "Actividades de la lección". Si alguna lección sí tiene una actividad, esa la sigue mostrando. Así está el módulo de Python (`python.md`).
 
 > **Ojo con la sangría:** en el frontmatter los espacios importan. Usa dos espacios antes de cada `-`, y alinea `url:` debajo de `texto:`.
 
@@ -171,6 +172,7 @@ Un JOIN combina filas de dos tablas…
 | `modulo`  | A qué módulo pertenece. Debe ser el nombre de un archivo de `modulos/` sin `.md`. |
 | `orden`   | Posición dentro del módulo. La lección 4 del módulo 2 se muestra como **2.4**.    |
 | `estado`  | `por-preparar` o `lista` (ver la sección 6).                                      |
+| `indice`  | Opcional. Con `indice: true`, la lección muestra al inicio un índice con enlaces a cada sección `##`. Útil en lecciones largas, como la 4.2. |
 
 Debajo del segundo `---` escribe el contenido de la lección en Markdown. Lo básico:
 
