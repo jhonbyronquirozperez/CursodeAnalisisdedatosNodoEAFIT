@@ -428,6 +428,120 @@ img {
   font-style: italic;
 }
 
+/* Diagrama "Anatomía de un DataFrame" (lección 4.3): una tabla como la que
+   muestra Jupyter, con rótulos alrededor. Es una grilla de 5 columnas: índice,
+   tres columnas de datos y los rótulos de la derecha. En celular, los rótulos
+   se ocultan y aparece la lista .ad-lista debajo de la tabla. */
+.prosa .anatomia-df {
+  margin: 2rem 0;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--borde);
+  background: var(--fondo-elevado);
+}
+.prosa .ad-grilla {
+  display: grid;
+  grid-template-columns: repeat(4, auto) minmax(10rem, 1fr);
+  justify-content: start;
+  font-family: var(--fuente-codigo);
+  font-size: 0.85rem;
+}
+.prosa .ad-celda {
+  padding: 0.45rem 0.9rem;
+  border-bottom: 1px solid var(--borde);
+  text-align: right;
+  white-space: nowrap;
+}
+.prosa .ad-enc {
+  border-bottom-color: var(--borde-fuerte);
+  font-weight: 600;
+  color: #ffffff;
+}
+.prosa .ad-indice {
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+/* La fila 1 (Martes), con fondo suave */
+.prosa .ad-fila {
+  background: color-mix(in srgb, var(--mod, var(--cian)) 16%, transparent);
+}
+/* La columna "unidades", con borde de color */
+.prosa .ad-serie {
+  border-inline: 2px solid var(--mod, var(--cian));
+}
+.prosa .ad-serie-inicio {
+  border-top: 2px solid var(--mod, var(--cian));
+}
+.prosa .ad-serie-fin {
+  border-bottom: 2px solid var(--mod, var(--cian));
+}
+/* El tipo de cada columna, en gris debajo de ella */
+.prosa .ad-tipo {
+  padding: 0.35rem 0.9rem 0;
+  text-align: right;
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+}
+.prosa .ad-nota {
+  align-self: center;
+  margin: 0;
+  padding-left: 1rem;
+  font-family: var(--fuente-texto);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+.prosa .ad-nota::before {
+  color: var(--mod, var(--cian));
+  font-weight: 700;
+}
+.prosa .ad-nota-derecha::before {
+  content: '← ';
+  content: '← ' / '';
+}
+.prosa .ad-nota-arriba {
+  grid-column: span 2;
+  align-self: end;
+  padding: 0 0 0.4rem 0.9rem;
+}
+.prosa .ad-nota-arriba::before {
+  content: '↓ ';
+  content: '↓ ' / '';
+}
+.prosa .ad-nota-abajo {
+  grid-column: 1 / -1;
+  padding: 0.75rem 0 0 0.4rem;
+}
+.prosa .ad-nota-abajo::before {
+  content: '↑ ';
+  content: '↑ ' / '';
+}
+.prosa .ad-lista {
+  display: none;
+}
+@media (max-width: 640px) {
+  .prosa .anatomia-df {
+    padding: 1rem 0.75rem 0.75rem;
+  }
+  .prosa .ad-grilla {
+    grid-template-columns: repeat(4, auto);
+    overflow-x: auto;
+    font-size: 0.8rem;
+  }
+  .prosa .ad-celda,
+  .prosa .ad-tipo {
+    padding-inline: 0.55rem;
+  }
+  .prosa .ad-nota,
+  .prosa .ad-escritorio {
+    display: none;
+  }
+  .prosa .ad-lista {
+    display: block;
+    margin: 1rem 0 0;
+    padding-left: 1.1rem;
+    font-size: 0.9rem;
+  }
+}
+
 /* El símbolo ␣ (espacio en blanco) dentro de código, dibujado como un hueco
    claro para que no se confunda con un guion bajo (src/lib/espacios-markdown.mjs).
    El carácter ␣ sigue en la página: se copia y se lee igual. */
