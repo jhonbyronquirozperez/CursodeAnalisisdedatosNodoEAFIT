@@ -766,6 +766,13 @@ code:has(.espacio-visible) {
   border-color: var(--mod, var(--cian));
   background: color-mix(in srgb, var(--mod, var(--cian)) 16%, transparent);
 }
+/* Varios botones seguidos, en líneas sin una línea en blanco entre ellas (un
+   solo párrafo): quedan en fila, separados, y bajan de línea si no caben */
+.prosa p:has(> :is(.boton-descarga, .boton-enlace) + :is(.boton-descarga, .boton-enlace)) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
 .prosa img {
   border: 1px solid var(--borde);
   margin: 0.5rem 0;

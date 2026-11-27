@@ -1,0 +1,13 @@
+id,fecha,cliente,ciudad,producto,cantidad,precio_unitario
+1,2026-01-05,Ana Gómez,Bogotá,Portátil,1,3200000.5
+2,2026-01-12,Luis Peña,Medellín,Mouse,3,45000.0
+3,2026-01-19,María Núñez,Cali,Teclado,2,120000.0
+4,2026-01-26,Carlos Ruiz,Bogotá,Monitor,,850000.75
+5,2026-02-02,Sofía Díaz,Barranquilla,Portátil,2,3100000.0
+6,2026-02-09,Jorge Muñoz,Medellín,Audífonos,4,99000.9
+7,2026-02-16,Lucía Ramírez,Cali,Monitor,1,870000.0
+8,2026-02-23,Andrés Ortiz,Bogotá,Mouse,5,42000.0
+9,2026-03-02,Valentina Rojas,Cartagena,Teclado,,135000.0
+10,2026-03-09,Felipe Castaño,Medellín,Portátil,1,3350000.0
+11,2026-03-16,Camila León,Bogotá,Audífonos,2,105000.0
+12,2026-03-23,Diego Suárez,Cali,Monitor,2,860000.25
