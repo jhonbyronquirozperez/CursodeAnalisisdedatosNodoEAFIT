@@ -542,6 +542,283 @@ img {
   }
 }
 
+/* Diagrama de una base de datos (lección 2.1): una caja por tabla y líneas
+   1 — N entre las columnas que se conectan. Es una grilla de 5 columnas
+   (tabla, línea, tabla, línea, tabla) y 7 filas; las cajas empiezan a alturas
+   distintas para que cada línea quede recta entre las dos columnas que une.
+   Las clases .bd-r1 a .bd-r7 dicen en qué fila va cada elemento.
+   Si no cabe (celular), las cajas se apilan y las líneas se vuelven verticales. */
+.prosa .diagrama-bd {
+  margin: 2rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--borde);
+  background: var(--fondo-elevado);
+  container-type: inline-size;
+}
+.prosa .bd-grilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.5rem minmax(0, 1fr) 3.5rem minmax(0, 1fr);
+  font-family: var(--fuente-codigo);
+  font-size: 0.8rem;
+}
+.prosa .bd-tabla {
+  display: contents;
+}
+.prosa .bd-izquierda > * {
+  grid-column: 1;
+}
+.prosa .bd-centro > * {
+  grid-column: 3;
+}
+.prosa .bd-derecha > * {
+  grid-column: 5;
+}
+.prosa .bd-rel-izquierda {
+  grid-column: 2;
+}
+.prosa .bd-rel-derecha {
+  grid-column: 4;
+}
+.prosa .bd-r1 { grid-row: 1; }
+.prosa .bd-r2 { grid-row: 2; }
+.prosa .bd-r3 { grid-row: 3; }
+.prosa .bd-r4 { grid-row: 4; }
+.prosa .bd-r5 { grid-row: 5; }
+.prosa .bd-r6 { grid-row: 6; }
+.prosa .bd-r7 { grid-row: 7; }
+
+.prosa .bd-nombre,
+.prosa .bd-col {
+  margin: 0;
+  padding: 0.45rem 0.7rem;
+  border-inline: 1px solid var(--borde-fuerte);
+  background: var(--fondo);
+}
+.prosa .bd-nombre {
+  border-top: 2px solid var(--mod, var(--cian));
+  background: var(--fondo-suave);
+  font-weight: 700;
+  color: var(--mod, var(--cian));
+}
+.prosa .bd-col {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  border-top: 1px solid var(--borde);
+  color: var(--texto);
+  overflow-wrap: anywhere;
+}
+.prosa .bd-ultima {
+  border-bottom: 1px solid var(--borde-fuerte);
+}
+
+/* Etiquetas de clave: primaria (color del módulo) y foránea (rosa) */
+.prosa :is(.bd-pk, .bd-fk) {
+  flex: none;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid;
+  border-radius: 3px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: help;
+}
+.prosa .bd-pk {
+  border-color: var(--mod, var(--cian));
+  background: var(--mod, var(--cian));
+  color: var(--fondo);
+}
+.prosa .bd-fk {
+  border-color: var(--rosa);
+  background: color-mix(in srgb, var(--rosa) 15%, transparent);
+  color: var(--rosa);
+}
+
+/* Línea de relación: "1" del lado de la tabla con la clave primaria y
+   "N" del lado de ventas. La línea pasa por la mitad de la fila. */
+.prosa .bd-rel {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0 0.3rem;
+  font-weight: 700;
+  color: var(--mod, var(--cian));
+}
+.prosa .bd-rel::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  border-top: 2px solid var(--mod, var(--cian));
+}
+.prosa .bd-uno,
+.prosa .bd-muchos {
+  line-height: 1;
+  padding-top: 0.05rem;
+}
+.prosa .bd-texto {
+  display: none;
+}
+
+.prosa .bd-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.25rem;
+  font-family: var(--fuente-codigo);
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+}
+.prosa .bd-leyenda span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.prosa .bd-leyenda strong {
+  color: var(--mod, var(--cian));
+}
+
+/* Sin espacio para las tres cajas en fila: se apilan (dias, ventas, productos)
+   y cada línea de relación se dibuja vertical entre dos cajas */
+@container (max-width: 34rem) {
+  .prosa .bd-grilla {
+    display: flex;
+    flex-direction: column;
+  }
+  .prosa .bd-tabla {
+    display: block;
+  }
+  .prosa .bd-rel {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    margin-left: 1.5rem;
+    padding: 0.4rem 0 0.4rem 1rem;
+  }
+  .prosa .bd-rel::before {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    border-top: 0;
+    border-left: 2px solid var(--mod, var(--cian));
+  }
+  .prosa .bd-texto {
+    display: block;
+    font-weight: 400;
+    color: var(--texto-suave);
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Diagrama "Orden de ejecución" (lección 2.3): siete pasos unidos con flechas.
+   Usa todo el ancho de la columna principal, como las tablas anchas; el resto
+   del texto conserva su ancho de lectura. En fila si caben los siete pasos;
+   si no (celular), se apilan y las flechas apuntan hacia abajo. */
+.prosa:has(> .orden-ejecucion) {
+  max-width: none;
+}
+.prosa:has(> .orden-ejecucion) > :not(.orden-ejecucion, .tabla-ancha) {
+  max-width: 38rem;
+}
+/* "figure" sube la prioridad sobre la regla de las tablas anchas, que si no
+   limitaría el diagrama a 38rem cuando la lección también tiene una */
+.prosa:has(> .orden-ejecucion) > figure.orden-ejecucion {
+  max-width: none;
+}
+.prosa .orden-ejecucion {
+  margin: 2rem 0;
+  container-type: inline-size;
+}
+.prosa .orden-ejecucion ol {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.prosa .orden-ejecucion li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.8rem 0.7rem 0.9rem;
+  border: 1px solid var(--borde-fuerte);
+  border-top: 2px solid var(--mod, var(--cian));
+  background: var(--fondo-elevado);
+}
+/* Flecha hacia el paso siguiente, en el espacio entre dos pasos */
+.prosa .orden-ejecucion li:not(:last-child)::after {
+  content: '→';
+  content: '→' / '';
+  position: absolute;
+  top: 50%;
+  right: -1.75rem;
+  width: 1.75rem;
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--mod, var(--cian));
+}
+.prosa .oe-num {
+  font-family: var(--fuente-codigo);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.prosa code.oe-clausula {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--mod, var(--cian));
+}
+.prosa .oe-texto {
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+@container (max-width: 50rem) {
+  .prosa .orden-ejecucion ol {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 38rem;
+  }
+  .prosa .orden-ejecucion li {
+    display: grid;
+    grid-template-columns: 4rem 6rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .prosa .orden-ejecucion li:not(:last-child)::after {
+    content: '↓';
+    content: '↓' / '';
+    top: auto;
+    bottom: -1.75rem;
+    right: auto;
+    left: 50%;
+    width: auto;
+    height: 1.75rem;
+    line-height: 1.75rem;
+    transform: translateX(-50%);
+  }
+}
+@container (max-width: 24rem) {
+  .prosa .orden-ejecucion li {
+    grid-template-columns: 3.6rem minmax(0, 1fr);
+  }
+  .prosa .oe-texto {
+    grid-column: 2;
+  }
+}
+
 /* El símbolo ␣ (espacio en blanco) dentro de código, dibujado como un hueco
    claro para que no se confunda con un guion bajo (src/lib/espacios-markdown.mjs).
    El carácter ␣ sigue en la página: se copia y se lee igual. */
